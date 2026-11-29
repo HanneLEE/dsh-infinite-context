@@ -24,6 +24,16 @@
       "metadata": { "category": "context", "keywords": ["context", "handoff", "session", "context-management"] },
       "versions": [
         {
+          "version": "0.1.2",
+          "publishTimestamp": 1795932742,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/HanneLEE/dsh-infinite-context",
+            "commit": "024ff77f52408310012de9eef6ec15bee49bc9f5"
+          },
+          "engines": { "dsh": ">=0.2.2-rc.2" }
+        },
+        {
           "version": "0.1.1",
           "publishTimestamp": 1795932424,
           "source": {
