@@ -19,28 +19,17 @@
         "zh": "盯住上下文占用，到线前建议交接，并可把一份可选的、可审计的接力棒带进下一个排班会话。"
       },
       "icon": "icon.svg",
-      "author": "HanneLEE",
       "homepage": "https://github.com/HanneLEE/dsh-infinite-context#readme",
       "repository": { "url": "https://github.com/HanneLEE/dsh-infinite-context" },
       "metadata": { "category": "context", "keywords": ["context", "handoff", "session", "context-management"] },
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1795932085,
+          "publishTimestamp": 1795932424,
           "source": {
             "type": "git",
             "url": "https://github.com/HanneLEE/dsh-infinite-context",
-            "commit": "d0e3afdbdd603b56ed4166499e779e0bb5425dad"
-          },
-          "engines": { "dsh": ">=0.2.2-rc.2" }
-        },
-        {
-          "version": "0.1.0",
-          "publishTimestamp": 1795931305,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/HanneLEE/dsh-infinite-context",
-            "commit": "f5533055e06a9085629e569e7eb5ad38e8dab279"
+            "commit": "d5427c7c7a20bbbcde9aa69944e399a915b78b3f"
           },
           "engines": { "dsh": ">=0.2.2-rc.2" }
         }
