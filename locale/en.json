@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Infinite context",
+    "description": "Watches context pressure, suggests a handoff before quality drops, and can carry an auditable baton into the next session."
+  }
+}

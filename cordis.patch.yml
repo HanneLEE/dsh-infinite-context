@@ -1,0 +1,4 @@
+# Bundle patch for dsh-infinite-context: inserts its one plugin row.
+- insert:
+    - id: infinite-context
+      name: 'dsh-infinite-context'

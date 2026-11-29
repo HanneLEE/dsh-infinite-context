@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Infinite context">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1c2330"/>
+  <path d="M14 32h18" stroke="#5ad1a5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M26 22l12 10-12 10" fill="none" stroke="#5ad1a5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 20v24" stroke="#f0b45a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="50" cy="14" r="4" fill="#f0b45a"/>
+</svg>
