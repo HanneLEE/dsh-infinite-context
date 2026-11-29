@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-11-29
+
+- README: architecture diagram for the chain/tree model, layer table, and an explicit pros/cons list.
+- README: jsDelivr is the primary market-index URL; the raw GitHub URL stays as a fallback.
+- Repository history starts from a clean root commit; LICENSE holder is the project, not a person.
+
 ## 0.1.0 — 2026-11-29
 
 - First public release.
