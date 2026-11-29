@@ -32,7 +32,11 @@ Long work has two different shapes, and they are easy to confuse:
 - a **tree** — one supervisor session dispatching independent worker sessions.
 
 This plugin owns the **chain handoff**. It does not create worker sessions, and it does not write
-your handoff document. The picture below shows where it sits.
+the handoff document — the agent writes that. The picture below shows where it sits.
+
+The **task board** is not a separate subsystem: it is this chain itself. The task brief is its root,
+and every handoff document is the chain's current state, carried forward by the next session. The
+plugin stores the registry and the baton, not the board.
 
 ```text
 0. TASK BRIEF
@@ -59,9 +63,9 @@ your handoff document. The picture below shows where it sits.
 
 | Layer | What it is | Who owns it | Plugin's role |
 |---|---|---|---|
-| 0 Task brief | The durable definition of the work: goal, acceptance, constraints | You | None; the brief is referenced by the handoff document |
+| 0 Task brief | The durable definition of the work: goal, acceptance, constraints; the root of the task board | You / the agent | None; the brief is referenced by the handoff document |
 | 1 Supervisor | A visible session that owns one chain | You / the model | Watches pressure, nudges, keeps the registry |
-| 2 Handoff document | State, lessons, task-to-spec mapping that must survive the session | The model | Never written by the plugin |
+| 2 Handoff document | State, lessons, task-to-spec mapping; written by the agent, not the plugin | The agent (model) | Never written by the plugin |
 | 3 Baton | `{chain, owner, time, optional preset}` | Plugin | Writes it, consumes it exactly once |
 | 4 Successor | The next visible session, created by a schedule delivery | Host `schedule` | Adopts, registers, injects the onboarding brief |
 | 5 Worker tree | Independent headless sessions for parallel work | You / the model | None — this is outside the plugin |
@@ -69,7 +73,7 @@ your handoff document. The picture below shows where it sits.
 **Why the chain and the tree are separate.** A handoff replaces the session that owns the chain; it
 must not also destroy the workers. Worker sessions are therefore started independently (headless),
 not as subagents of the supervisor: a subagent tree dies with its root session, while an independent
-worker survives the handoff and can be adopted by the next supervisor.
+worker survives the handoff and can be picked up by the next supervisor.
 
 ### Pros
 
@@ -85,8 +89,10 @@ worker survives the handoff and can be adopted by the next supervisor.
 
 ### Cons
 
-- **It does not enlarge the context window.** The name is a goal. You still need a handoff document,
-  and writing a good one is work.
+- **It does not enlarge the context window.** The name is a goal, not a claim. The agent still has to
+  write the handoff document, and that document is what carries continuity forward.
+- **Continuity depends on what the agent writes.** The plugin can require a handoff, but it cannot make
+  the agent record the right state, lessons, or task-to-spec mapping; a thin handoff is inherited as-is.
 - **It does not create sessions or workers.** You (or the model) call `schedule_create` for the next
   supervisor and dispatch headless workers yourself; the plugin only manages the baton.
 - **Adoption is narrow.** Only the first step of a session created by a schedule delivery can adopt;
@@ -94,7 +100,8 @@ worker survives the handoff and can be adopted by the next supervisor.
 - **One owner per chain.** There is no automatic takeover; the current owner must hand off.
 - **Inheritance is a security tradeoff.** Turning it on lets a successor session receive a preset;
   a misconfigured allowlist can over-grant.
-- **No orchestration features.** No compaction, no task board, no worker supervision, no UI.
+- **No compaction, worker supervision, or UI.** The task board is not a missing feature: it is the
+  chain of task briefs and handoff documents itself, kept as files rather than as a panel.
 
 ## Requirements
 

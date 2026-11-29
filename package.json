@@ -1,6 +1,6 @@
 {
   "name": "dsh-infinite-context",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Context-pressure sentinel for DeepSeek Harness: nudges a handoff before quality drops, and can carry an opt-in, auditable baton into the next session.",
   "type": "module",
   "exports": {

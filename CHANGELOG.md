@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-11-29
+
+- README: the handoff document is written by the agent, not the user.
+- README: the task board is the chain of task briefs and handoff documents, not a missing panel.
+- README: corrected the cons list accordingly; no claim that the task board is absent.
+
 ## 0.1.1 — 2026-11-29
 
 - README: architecture diagram for the chain/tree model, layer table, and an explicit pros/cons list.
